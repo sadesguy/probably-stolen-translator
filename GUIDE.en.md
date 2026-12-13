@@ -8,6 +8,8 @@
 >
 > This preview is a manual GitHub download. The translator hasn’t been published on Steam Workshop yet.
 
+**[Translate a whole mod with Codex, Claude Code or your chat subscription](ADVANCED.en.md)** · Optional helper for 0.5.1. Sign in through the official app. No API key needed.
+
 [Using the old Russian translator? Go to the 0.4.x helper instructions.](#helper)
 
 ## Install or update
@@ -22,7 +24,7 @@ If the game warns that **Item Details** is missing, you can continue. That mod i
 
 ## If some lines are missing
 
-You can keep the original text or choose one of the three options below. All three work with eligible lines from enabled Workshop mods that have localization tables. Only share text you have permission to send.
+You can keep the original text or choose one of the three in-game options below. To prepare a whole mod before playing, see the [advanced subscription guide](ADVANCED.en.md). All three in-game options work with eligible lines from enabled Workshop mods that have localization tables. Only share text you have permission to send.
 
 ### Translate automatically with MyMemory
 
@@ -69,7 +71,7 @@ If the Start button stays dim, check that you have selected the provider and tic
 
 ## What stays available offline?
 
-- All three methods save answers that pass formatting checks in a local cache. Space is limited, so older entries may be replaced. If a mod’s version or source text changes, you may need a new translation. Previously prepared Russian translations are reused when the version and source match.
+- The three in-game methods save answers that pass formatting checks in a local cache. Space is limited, so older entries may be replaced. If a mod’s version or source text changes, you may need a new translation. Previously prepared Russian translations are reused when the version and source match.
 - The download includes **4,084 entries across 11 languages**. The language picker offers **28 languages**. Coverage depends on the mod and language. The translator handles some menu and settings labels. Images, custom interfaces, long lines, complex formatting and unsupported language pairs can leave text unchanged. Format checks can’t guarantee an accurate translation.
 - A diagnostic build was used to open the in-game settings and review menu screenshots without loading a save. Testing didn’t cover a full playthrough, every mod, every provider or every character in each language. Real API credentials and billing were not tested.
 
