@@ -1,12 +1,43 @@
-# Probably Stolen: translate mods into Russian
+# Probably Stolen Mod Translator
 
-[Русский](README.md) · **English** · [Release 0.4.12.3](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3)
+[Русский](README.md) · **English** · [0.5.0 preview](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.5.0-preview)
 
-**Here from the game?** Leave the settings window open and [choose the Windows or Mac helper](#helper).
+**Enable the translator and leave Language on Auto** to follow the game. You can also pick one of 28 languages. Play offline with translations from mod authors, the included tables and your saved packs. No helper, model, account or API key is required.
 
-This community mod prepares Russian translations **before you open a save**. Once you have a saved translation pack, play without the AI helper or an internet connection. You only need the helper to generate or update a pack on your own computer.
+> **[Download Workshop-Mod.zip](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.0-preview/Workshop-Mod.zip)** · [SHA-256 checksum](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.0-preview/SHA256SUMS.txt)
+>
+> This preview is a manual GitHub download. It has passed local tests and an offline scan. In-game testing is still pending. There is no Steam Workshop release yet.
 
-The 0.4.12.3 Mac helper can resume an interrupted model download. Keep the 0.4.12 game mod and Windows helper if you already have them; neither changed.
+[Using the old Russian translator? Go to the 0.4.x helper instructions.](#helper)
+
+## Install or update
+
+1. Close the game. In your Steam library, open **Probably Stolen → Manage → Browse local files**.
+2. If you have an older `LocalModTranslator` folder, move it out of `Mods` and keep it as a backup. Leave your saves and `ModData` alone.
+3. Extract the **one folder** from the ZIP into `Mods`. Check for `Mods/LocalModTranslator/manifest.xml`, with `LocalModTranslator.dll` and `Localization` alongside it.
+4. Open **Mods**, enable the mods you want translated and select **Mod Translator**. Review the network permission, enable the translator and restart the game. Once enabled, the name may appear as **Translate mods**. An **Item Details** warning only concerns optional hover history. You can play without it. [Game developer’s guide](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#depending-on-another-mod)
+
+## Choose your language
+
+Open the translator’s settings. Use **Auto** or select your language by its own name, then click **Apply**. Reopen an existing menu or conversation if its text hasn’t refreshed. Previously reviewed Russian lines are reused when their source and mod version match.
+
+## Optional online translation
+
+**Off by default.** Approving the mod’s network permission does not turn on translation requests. To opt in, read the information icon, check **Send missing mod text to MyMemory** and click **Apply**. The choice persists across restarts. Clear it and apply again to cancel pending work and keep saved translations.
+
+- When an enabled Workshop mod requests a missing line, the translator can send the original text template and language pair over HTTPS. It excludes local mods, save data, dialogue history and values inserted while you play.
+- [MyMemory](https://mymemory.translated.net/terms-and-conditions) stores submitted text long term, may share it with translation partners and may log your IP address. Only enable this for text you have permission to share. Switching it off cannot recall a request already sent.
+- Results that pass formatting checks are saved locally for offline use. The cache has a size limit and can evict older entries. An updated mod or changed source can require a new translation. The [anonymous quota](https://mymemory.translated.net/doc/usagelimits.php) is 5,000 characters a day, with [up to 500 UTF-8 bytes per request](https://mymemory.translated.net/doc/spec.php).
+
+## Why is some text unchanged?
+
+The preview covers supported localization tables and selected menu and settings labels. The included tables have 3,705 entries across 11 game languages. Coverage varies by mod and language. Images, custom interfaces, long or complex lines, unsupported language pairs and unsafe formatting may be skipped. Automatic translations can be wrong. If you’re offline or out of quota, existing translations still work.
+
+---
+
+## Older Russian translator · 0.4.x only
+
+The following steps and screenshots are for the [0.4.12.3 release](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3). Skip this section for 0.5.0. Keep just one translator in `Mods` at a time.
 
 ## 1. Install the game mod
 
@@ -20,9 +51,9 @@ The 0.4.12.3 Mac helper can resume an interrupted model download. Keep the 0.4.1
 3. Start the game. In **Mods** (`Моды`), select **Локальный переводчик модов** and activate it. The mod asks for network access to reach your local helper and permission to open this guide in your browser. If upgrading from [0.4.11](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.11), select **Review and enable** to approve the new browser-link permission. Enable the mods you want translated, restart the game and select **Русский** as the game language. [How the game handles permissions and updates.](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#what-players-see)
 4. In the main menu, open the translator's **settings**. If a matching offline pack is already installed, load your save and play. Otherwise click **Перевести все моды** (“Translate all mods”). If the helper isn't running, click **Открыть инструкцию на GitHub** (“Open the guide on GitHub”). If no browser appears, open `https://sadesguy.github.io/probably-stolen-translator/en.html#helper` in your browser. **Leave the settings window open.**
 
-If you install a future Workshop release instead, subscribe, let Steam finish downloading, then follow step 3. Don't install both versions: the local copy takes priority. See the [game developer's activation guide](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#steam-workshop).
-
 <a id="helper" name="helper"></a>
+
+**For 0.4.x only.** [Go to the standalone 0.5.0 preview](https://sadesguy.github.io/probably-stolen-translator/en.html).
 
 ## 2. Start the local AI helper
 
