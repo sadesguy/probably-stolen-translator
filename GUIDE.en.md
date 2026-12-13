@@ -1,43 +1,85 @@
 # Probably Stolen Mod Translator
 
-[Русский](README.md) · **English** · [0.5.0 preview](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.5.0-preview)
+[Русский](README.md) · **English** · [0.5.1 preview](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.5.1-preview)
 
-**Enable the translator and leave Language on Auto** to follow the game. You can also pick one of 28 languages. Play offline with translations from mod authors, the included tables and your saved packs. No helper, model, account or API key is required.
+**Enable the translator and leave Language on Auto** to follow the game. Translations from mod authors, the included tables and your saved translations all work offline. You won’t need to install any extra software.
 
-> **[Download Workshop-Mod.zip](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.0-preview/Workshop-Mod.zip)** · [SHA-256 checksum](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.0-preview/SHA256SUMS.txt)
+> **[Download Workshop-Mod.zip](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.1-preview/Workshop-Mod.zip)** · [SHA-256 checksum](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.1-preview/SHA256SUMS.txt)
 >
-> This preview is a manual GitHub download. It has passed local tests and an offline scan. In-game testing is still pending. There is no Steam Workshop release yet.
+> This preview is a manual GitHub download. The translator hasn’t been published on Steam Workshop yet.
 
 [Using the old Russian translator? Go to the 0.4.x helper instructions.](#helper)
 
 ## Install or update
 
-1. Close the game. In your Steam library, open **Probably Stolen → Manage → Browse local files**.
-2. If you have an older `LocalModTranslator` folder, move it out of `Mods` and keep it as a backup. Leave your saves and `ModData` alone.
-3. Extract the **one folder** from the ZIP into `Mods`. Check for `Mods/LocalModTranslator/manifest.xml`, with `LocalModTranslator.dll` and `Localization` alongside it.
-4. Open **Mods**, enable the mods you want translated and select **Mod Translator**. Review the network permission, enable the translator and restart the game. Once enabled, the name may appear as **Translate mods**. An **Item Details** warning only concerns optional hover history. You can play without it. [Game developer’s guide](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#depending-on-another-mod)
+1. Close the game. In your Steam library, right-click **Probably Stolen → Manage → Browse local files**.
+2. If you already have a `LocalModTranslator` folder, move it out of `Mods` and keep it as a backup. **Leave your saves and the `ModData` folder in place.** Your saved translations live in `ModData`.
+3. Extract the `LocalModTranslator` folder from the ZIP into `Mods`. Create `Mods` if needed. Check for `Mods/LocalModTranslator/manifest.xml`. The same folder should contain `LocalModTranslator.dll`, `OFL.txt`, `Localization` and `Textures`.
+4. Start the game, open **Mods**, enable the mods you want translated and select **Mod Translator**. Review the network permission, enable the translator and restart the game. Network access is reserved for MyMemory and personal API requests. **Online translation is off by default.**
+5. Open **Mods → Mod Translator → Settings**. Keep **Translate mods** checked. Under **Language**, leave **Auto** selected or choose one of 28 languages, then click **Apply**. Check the language in the status line. If you still see old text, reopen the menu or conversation.
 
-## Choose your language
+If the game warns that **Item Details** is missing, you can continue. That mod is only used for hover history. [How the game handles mod dependencies](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#depending-on-another-mod)
 
-Open the translator’s settings. Use **Auto** or select your language by its own name, then click **Apply**. Reopen an existing menu or conversation if its text hasn’t refreshed. Previously reviewed Russian lines are reused when their source and mod version match.
+## If some lines are missing
 
-## Optional online translation
+You can keep the original text or choose one of the three options below. All three work with eligible lines from enabled Workshop mods that have localization tables. Only share text you have permission to send.
 
-**Off by default.** Approving the mod’s network permission does not turn on translation requests. To opt in, read the information icon, check **Send missing mod text to MyMemory** and click **Apply**. The choice persists across restarts. Clear it and apply again to cancel pending work and keep saved translations.
+### Translate automatically with MyMemory
 
-- When an enabled Workshop mod requests a missing line, the translator can send the original text template and language pair over HTTPS. It excludes local mods, save data, dialogue history and values inserted while you play.
-- [MyMemory](https://mymemory.translated.net/terms-and-conditions) stores submitted text long term, may share it with translation partners and may log your IP address. Only enable this for text you have permission to share. Switching it off cannot recall a request already sent.
-- Results that pass formatting checks are saved locally for offline use. The cache has a size limit and can evict older entries. An updated mod or changed source can require a new translation. The [anonymous quota](https://mymemory.translated.net/doc/usagelimits.php) is 5,000 characters a day, with [up to 500 UTF-8 bytes per request](https://mymemory.translated.net/doc/spec.php).
+1. Read the notice in the translator’s settings. If you agree, check **Translate online with MyMemory** and click **Apply**. Approving network access during installation alone doesn’t start translation requests.
+2. Play as usual. When the game requests an eligible line with no translation, the mod sends it to MyMemory automatically. Check the queue and **Saved this session** in settings.
+3. Your choice persists across restarts. To stop requests and clear the queue, uncheck the box and click **Apply**. Saved translations stay on your device. You can’t recall data already sent.
 
-## Why is some text unchanged?
+**What goes to MyMemory.** The mod sends the original line template and language pair over HTTPS. It excludes values the game inserts into placeholders such as `{0}`, local mods, saves and dialogue history.
 
-The preview covers supported localization tables and selected menu and settings labels. The included tables have 3,705 entries across 11 game languages. Coverage varies by mod and language. Images, custom interfaces, long or complex lines, unsupported language pairs and unsafe formatting may be skipped. Automatic translations can be wrong. If you’re offline or out of quota, existing translations still work.
+**How the service handles data.** [MyMemory’s terms](https://mymemory.translated.net/terms-and-conditions) say it stores submitted text long term and may log your IP address. It may share data with external contractors, including machine translation providers. The terms don’t name them.
+
+**Limits.** MyMemory allows [5,000 characters a day for anonymous use](https://mymemory.translated.net/doc/usagelimits.php) and [up to 500 UTF-8 bytes per source line](https://mymemory.translated.net/doc/spec.php). Existing translations still work if you go offline or reach the limit.
+
+### Translate manually with ChatGPT, Claude or Gemini
+
+Use your usual chat, including a subscription you already have. Sign in through your own browser or app. The mod can’t sign in to your account, read your conversation or send chat messages. The service’s data policies apply when you send the text yourself. This option needs no API key.
+
+1. For manual sharing only, stop any active API session and turn off MyMemory. Choose a language, click **Apply**, then **Manually via ChatGPT, Claude or Gemini**.
+2. Choose a mod and click **1. Prepare next lines**. You’ll get up to eight lines at once. If prompted to check the next lines, click again. If the list is empty, check that the translator and a Workshop mod with localization tables are enabled.
+3. Review the top field. Click inside it and press **Ctrl+A**, then **Ctrl+C**. Paste the prompt into your chat and send it. Leave the game’s translation window open until you’ve saved the reply.
+4. Copy the entire reply. In the game, click the lower field and press **Ctrl+V**. Click **4. Check and save**. Check the count next to **Saved for offline play**, then prepare the next batch.
+5. If the game rejects the reply, ask the chat for one JSON object with all the original keys, no commentary and unchanged placeholders such as `{0}`. Repeat step 4. If you’ve switched mods, languages or batches, prepare a fresh prompt.
+
+### Optional automatic translation with a personal API key
+
+**API billing is separate from your chat subscription.** Check your provider’s pricing and model access before starting. Each start permits up to **20 requests**. The cost depends on your plan. Starting again allows another 20 requests.
+
+> **Other mods in the same game process may read your key from memory.** Only use this option if you trust every loaded mod. The translator keeps the key out of settings and the translation cache. Enter it only in the **Personal API key** field. Never paste it into a chat or bug report.
+
+Version 0.5.1 accepts keys of 24 to 512 characters. Check the prefix against your provider.
+
+| Provider | Model | Key starts with |
+|---|---|---|
+| [OpenAI](https://developers.openai.com/api/docs/models/gpt-6-luna) (ChatGPT) | `gpt-6-luna` | `sk-proj-` |
+| [Anthropic](https://platform.claude.com/docs/en/models/haiku-5-5/overview) (Claude) | `claude-haiku-5-5` | `sk-ant-api` |
+| [Google](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) (Gemini) | `gemini-3.5-flash-lite` | `AIza` or `AQ.` |
+
+1. Enable **Translate mods**, turn off MyMemory, choose your language and click **Apply**. Click **Use my API key (separate billing)**.
+2. Choose your provider and paste its API key into the masked field.
+3. Check the target language and terms. If you agree to share text and accept possible charges, check the box and click **Start API translation**. As you play, the selected provider receives one original line per HTTPS request with the language pair and translation instructions. Its data retention policies apply.
+4. Watch the request counter in settings. To stop early, click **Stop API and forget key**. Closing settings alone leaves the session running. The session ends at the limit, on error, when you change languages or apply settings changes, or when you quit. Restarting requires your key and consent again.
+
+If the Start button stays dim, check that you have selected the provider and ticked the consent box. Switching providers clears the key and the checkbox. If a session stops before 20 requests, check the key, model access, API balance and connection. The translator won’t switch to a different service on its own.
+
+## What stays available offline?
+
+- All three methods save answers that pass formatting checks in a local cache. Space is limited, so older entries may be replaced. If a mod’s version or source text changes, you may need a new translation. Previously prepared Russian translations are reused when the version and source match.
+- The download includes **4,084 entries across 11 languages**. The language picker offers **28 languages**. Coverage depends on the mod and language. The translator handles some menu and settings labels. Images, custom interfaces, long lines, complex formatting and unsupported language pairs can leave text unchanged. Format checks can’t guarantee an accurate translation.
+- A diagnostic build was used to open the in-game settings and review menu screenshots without loading a save. Testing didn’t cover a full playthrough, every mod, every provider or every character in each language. Real API credentials and billing were not tested.
+
+The Thai fallback uses glyphs derived from [Noto Sans Thai](https://github.com/notofonts/thai) 2.002. Copyright 2022 The Noto Project Authors. The ZIP includes the [SIL Open Font License 1.1](https://scripts.sil.org/OFL) in `OFL.txt`.
 
 ---
 
 ## Older Russian translator · 0.4.x only
 
-The following steps and screenshots are for the [0.4.12.3 release](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3). Skip this section for 0.5.0. Keep just one translator in `Mods` at a time.
+The following steps and screenshots are for the [0.4.12.3 release](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3). Skip this section for 0.5.1. Keep just one translator in `Mods` at a time.
 
 ## 1. Install the game mod
 
@@ -53,7 +95,7 @@ The following steps and screenshots are for the [0.4.12.3 release](https://githu
 
 <a id="helper" name="helper"></a>
 
-**For 0.4.x only.** [Go to the standalone 0.5.0 preview](https://sadesguy.github.io/probably-stolen-translator/en.html).
+**For 0.4.x only.** [Go to the standalone 0.5.1 preview](https://sadesguy.github.io/probably-stolen-translator/en.html).
 
 ## 2. Start the local AI helper
 
