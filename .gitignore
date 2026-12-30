@@ -1,0 +1,4 @@
+# The public repository contains player guides only.
+/.private/
+/_build/
+.DS_Store

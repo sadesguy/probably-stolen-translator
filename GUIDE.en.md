@@ -1,14 +1,26 @@
 # Probably Stolen Mod Translator
 
-[Русский](README.md) · **English** · [0.5.1 preview](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.5.1-preview)
+[Русский](README.md) · **English** · [0.6.3 preview](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.6.3)
 
 **Enable the translator and leave Language on Auto** to follow the game. Translations from mod authors, the included tables and your saved translations all work offline. You won’t need to install any extra software.
 
-> **[Download Workshop-Mod.zip](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.1-preview/Workshop-Mod.zip)** · [SHA-256 checksum](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.5.1-preview/SHA256SUMS.txt)
+> **[Mac with helper](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.6.3/Probably-Stolen-0.6.3-Mac.zip)** · **[Windows x64 with helper](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.6.3/Probably-Stolen-0.6.3-Windows.zip)**
 >
-> This preview is a manual GitHub download. The translator hasn’t been published on Steam Workshop yet.
+> [Mod only (Workshop-Mod.zip)](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.6.3/Workshop-Mod.zip) · [SHA-256 checksums](https://github.com/sadesguy/probably-stolen-translator/releases/download/v0.6.3/SHA256SUMS.txt)
+>
+> Download one ZIP. Each contains the same mod. Choose the Mac bundle for offline Russian drafts on Apple silicon. Both bundles include the optional ChatGPT helper.
 
-**[Translate a whole mod with Codex, Claude Code or your chat subscription](ADVANCED.en.md)** · Optional helper for 0.5.1. Sign in through the official app. No API key needed.
+**[Offline drafts, ChatGPT and manual translation](ADVANCED.en.md)**
+
+**0.6.3 fixes activation on game 1.0.2.2 (102 Rev2) with scanner 6.** If you have 0.6.2, download the mod only and keep your helper. Replace `LocalModTranslator` and confirm the update if prompted. It requests no extra permissions.
+
+In **Mods**, search by translated name, original name or mod ID. Translated cards and search work without patching the mod loader. When the game is in Russian and the translator is set to **Auto** or **Русский**, the translator fills 15 missing Russian translations in the base game’s in-memory tables.
+
+## Translation options
+
+- **Offline Russian drafts on Apple silicon Macs** — In **Mods → Mod Translator → Settings**, select **Русский** and click **Apply**. Run `Start Offline.command` and click **Offline draft translation (Mac)** or **«Черновой перевод без интернета (Mac)»**. The included language packs translate English and Simplified Chinese. No account, extra download or local LLM is needed. Drafts stay separate on your Mac. Check dialogue for context and gender.
+- **ChatGPT** — Open **Mods → Mod Translator → Settings → Subscription setup and copy instructions**. Run **Start Translator** for Standard. **Start Fast** allows up to 18 parallel requests on Mac or 6 on Windows. Both use GPT-6.3 Astra with Low reasoning. Click **Translate all mods with ChatGPT** to share eligible lines. For other chats, open manual translation. The first available lines appear automatically.
+- **Workshop updates** — The translator can reuse unchanged text from the same mod. New author translations take priority. **Mods** shows gaps or drafts. **Settings** shows counts by mod and version warnings. Only eligible parts of titles, descriptions and table entries count.
 
 [Using the old Russian translator? Go to the 0.4.x helper instructions.](#helper)
 
@@ -16,15 +28,15 @@
 
 1. Close the game. In your Steam library, right-click **Probably Stolen → Manage → Browse local files**.
 2. If you already have a `LocalModTranslator` folder, move it out of `Mods` and keep it as a backup. **Leave your saves and the `ModData` folder in place.** Your saved translations live in `ModData`.
-3. Extract the `LocalModTranslator` folder from the ZIP into `Mods`. Create `Mods` if needed. Check for `Mods/LocalModTranslator/manifest.xml`. The same folder should contain `LocalModTranslator.dll`, `OFL.txt`, `Localization` and `Textures`.
-4. Start the game, open **Mods**, enable the mods you want translated and select **Mod Translator**. Review the network permission, enable the translator and restart the game. Network access is reserved for MyMemory and personal API requests. **Online translation is off by default.**
+3. Extract the ZIP outside Steam. Copy only `LocalModTranslator` into `Mods`. Create `Mods` if needed. Check for `Mods/LocalModTranslator/manifest.xml`. Keep the entire `Subscription Helper` folder outside Steam if you downloaded a bundle.
+4. Start the game, open **Mods**, enable the mods you want translated and select **Mod Translator**. Review the network permission for MyMemory and personal API requests, enable the translator and restart the game. **Online translation is off by default.**
 5. Open **Mods → Mod Translator → Settings**. Keep **Translate mods** checked. Under **Language**, leave **Auto** selected or choose one of 28 languages, then click **Apply**. Check the language in the status line. If you still see old text, reopen the menu or conversation.
 
 If the game warns that **Item Details** is missing, you can continue. That mod is only used for hover history. [How the game handles mod dependencies](https://github.com/dragonpan2/probably-stolen-modding/blob/main/ModdingGuide.md#depending-on-another-mod)
 
 ## If some lines are missing
 
-You can keep the original text or choose one of the three in-game options below. To prepare a whole mod before playing, see the [advanced subscription guide](ADVANCED.en.md). All three in-game options work with eligible lines from enabled Workshop mods that have localization tables. Only share text you have permission to send.
+Open **Mods → Mod Translator → Settings** to check for gaps after a Workshop update. New or changed text may need translation. Use the [offline or ChatGPT helper](ADVANCED.en.md) or one of the in-game methods below. Only share text you have permission to send.
 
 ### Translate automatically with MyMemory
 
@@ -43,9 +55,9 @@ You can keep the original text or choose one of the three in-game options below.
 Use your usual chat, including a subscription you already have. Sign in through your own browser or app. The mod can’t sign in to your account, read your conversation or send chat messages. The service’s data policies apply when you send the text yourself. This option needs no API key.
 
 1. For manual sharing only, stop any active API session and turn off MyMemory. Choose a language, click **Apply**, then **Manually via ChatGPT, Claude or Gemini**.
-2. Choose a mod and click **1. Prepare next lines**. You’ll get up to eight lines at once. If prompted to check the next lines, click again. If the list is empty, check that the translator and a Workshop mod with localization tables are enabled.
+2. Leave **All enabled Workshop mods** selected or choose one mod. Wait for up to eight missing lines to appear automatically. If the field stays empty, check the target language and enabled mods. The translator skips text it already covers.
 3. Review the top field. Click inside it and press **Ctrl+A**, then **Ctrl+C**. Paste the prompt into your chat and send it. Leave the game’s translation window open until you’ve saved the reply.
-4. Copy the entire reply. In the game, click the lower field and press **Ctrl+V**. Click **4. Check and save**. Check the count next to **Saved for offline play**, then prepare the next batch.
+4. Copy the full JSON reply. Scroll down in the translation window if needed, click the lower field and press **Ctrl+V**. Click **Check and save**. The next batch appears automatically.
 5. If the game rejects the reply, ask the chat for one JSON object with all the original keys, no commentary and unchanged placeholders such as `{0}`. Repeat step 4. If you’ve switched mods, languages or batches, prepare a fresh prompt.
 
 ### Optional automatic translation with a personal API key
@@ -54,7 +66,7 @@ Use your usual chat, including a subscription you already have. Sign in through 
 
 > **Other mods in the same game process may read your key from memory.** Only use this option if you trust every loaded mod. The translator keeps the key out of settings and the translation cache. Enter it only in the **Personal API key** field. Never paste it into a chat or bug report.
 
-Version 0.5.1 accepts keys of 24 to 512 characters. Check the prefix against your provider.
+API keys must be 24 to 512 characters long. Check the prefix against your provider.
 
 | Provider | Model | Key starts with |
 |---|---|---|
@@ -71,9 +83,11 @@ If the Start button stays dim, check that you have selected the provider and tic
 
 ## What stays available offline?
 
-- The three in-game methods save answers that pass formatting checks in a local cache. Space is limited, so older entries may be replaced. If a mod’s version or source text changes, you may need a new translation. Previously prepared Russian translations are reused when the version and source match.
-- The download includes **4,084 entries across 11 languages**. The language picker offers **28 languages**. Coverage depends on the mod and language. The translator handles some menu and settings labels. Images, custom interfaces, long lines, complex formatting and unsupported language pairs can leave text unchanged. Format checks can’t guarantee an accurate translation.
-- A diagnostic build was used to open the in-game settings and review menu screenshots without loading a save. Testing didn’t cover a full playthrough, every mod, every provider or every character in each language. Real API credentials and billing were not tested.
+- The translator saves accepted results in `ModData/local_mod_translator`, separate from Workshop files. After updates it can reuse unchanged text. New translations from mod authors take priority.
+- The mod includes **4,970 entries across 11 languages** and offers **28 target languages**. Coverage depends on the mod and language. Images, custom interfaces, long lines, complex formatting and unsupported language pairs can leave text unchanged. Format checks can’t guarantee an accurate translation.
+- In-game testing covered the Russian menu, translated search and mod descriptions. Paid API tests used simulated replies. Full playthroughs and every language combination remain untested.
+
+The optional helpers include the [Go runtime](notices/Go-LICENSE.txt). The Mac bundle includes offline translation licenses and engine source in `Subscription Helper`.
 
 The Thai fallback uses glyphs derived from [Noto Sans Thai](https://github.com/notofonts/thai) 2.002. Copyright 2022 The Noto Project Authors. The ZIP includes the [SIL Open Font License 1.1](https://scripts.sil.org/OFL) in `OFL.txt`.
 
@@ -81,7 +95,7 @@ The Thai fallback uses glyphs derived from [Noto Sans Thai](https://github.com/n
 
 ## Older Russian translator · 0.4.x only
 
-The following steps and screenshots are for the [0.4.12.3 release](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3). Skip this section for 0.5.1. Keep just one translator in `Mods` at a time.
+The following steps and screenshots are for the [0.4.12.3 release](https://github.com/sadesguy/probably-stolen-translator/releases/tag/v0.4.12.3). Skip this section for 0.6.3. Keep just one translator in `Mods` at a time.
 
 ## 1. Install the game mod
 
@@ -97,7 +111,7 @@ The following steps and screenshots are for the [0.4.12.3 release](https://githu
 
 <a id="helper" name="helper"></a>
 
-**For 0.4.x only.** [Go to the standalone 0.5.1 preview](https://sadesguy.github.io/probably-stolen-translator/en.html).
+**For 0.4.x only.** [Back to the 0.6.3 guide](https://sadesguy.github.io/probably-stolen-translator/en.html).
 
 ## 2. Start the local AI helper
 
